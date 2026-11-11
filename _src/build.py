@@ -18,7 +18,7 @@ PRICE_DATE = "November 10, 2026"
 LEAD = "https://clients.eyetoad.com/lead/send.php"
 DEFAULT_OG = [""]
 
-CSP = ("default-src 'self'; img-src 'self' https://cdn.shopify.com data:; script-src 'self'; "
+CSP = ("default-src 'self'; img-src 'self' data:; script-src 'self'; "
        "style-src 'self'; connect-src https://clients.eyetoad.com; form-action https://clients.eyetoad.com; "
        "base-uri 'self'; object-src 'none'")
 
@@ -29,6 +29,11 @@ GROUPS = [
     ("Upflush toilets", ["Upflush Toilet", "Macerating Toilet"]),
     ("Seats", ["Toilet Seat"]),
 ]
+
+def loc(src, w):
+    """Shopify CDN URL -> local resized WebP (made from the exported originals)."""
+    stem = os.path.splitext(src.split("?")[0].rsplit("/", 1)[-1])[0]
+    return f"/assets/img/shop/{stem}-{w}.webp"
 
 def esc(s):
     return html.escape(str(s), quote=True)
@@ -152,7 +157,7 @@ def product_page(p, all_products):
     imgs = p["images"][:5]
     main_img = imgs[0]["src"] if imgs else ""
     alt = esc(st)
-    thumbs = "".join(f'<img src="{esc(i["src"])}?width=320" width="160" height="160" decoding="async" alt="{alt}, view {n+2}">' for n, i in enumerate(imgs[1:5]))
+    thumbs = "".join(f'<img src="{loc(i["src"], 320)}" width="160" height="160" decoding="async" alt="{alt}, view {n+2}">' for n, i in enumerate(imgs[1:5]))
     var_rows = "".join(f'<tr><td>{esc(v["title"] if v["title"] != "Default Title" else st)}</td><td>{esc(v["sku"])}</td><td>{fmt(v["price"])}' +
                        (f' <s>{fmt(v["compare_at_price"])}</s>' if v.get("compare_at_price") and float(v["compare_at_price"]) > float(v["price"]) else "") + '</td></tr>' for v in vs)
     tags = p.get("tags", [])
@@ -170,7 +175,7 @@ def product_page(p, all_products):
 <article class="product">
   <div class="pgrid">
     <div class="gallery">
-      <img class="hero-img" src="{esc(main_img)}?width=900" width="600" height="600" alt="{alt}" fetchpriority="high">
+      <img class="hero-img" src="{loc(main_img, 900)}" width="600" height="600" alt="{alt}" fetchpriority="high">
       <div class="thumbs">{thumbs}</div>
     </div>
     <div class="buy">
@@ -199,24 +204,24 @@ def product_page(p, all_products):
                "availability": "https://schema.org/InStock", "url": SITE + path,
                "priceValidUntil": "2026-12-31"} for v in vs]
     schema = {"@context": "https://schema.org", "@type": "Product", "name": p["title"], "brand": {"@type": "Brand", "name": p["vendor"]},
-              "image": [i["src"] for i in imgs], "description": re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", clean_body(p["body_html"], PRICE_FIXES)))[:300].strip(),
+              "image": [SITE + loc(i["src"], 900) for i in imgs], "description": re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", clean_body(p["body_html"], PRICE_FIXES)))[:300].strip(),
               "sku": vs[0]["sku"], "offers": offers}
     desc = f"{st}: {price_txt}. " + re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", clean_body(p["body_html"], PRICE_FIXES)))[:110].strip()
     desc = desc[:152].rsplit(" ", 1)[0] + "…"
     title = f"{st[:45]} | {price_txt}"
-    return path, page(path, title, desc, body, schema, [("/", "Home"), ("/#shop", p["product_type"] + "s"), (path, st)], og_img=main_img)
+    return path, page(path, title, desc, body, schema, [("/", "Home"), ("/#shop", p["product_type"] + "s"), (path, st)], og_img=SITE + loc(main_img, 900))
 
 def card(q):
     st = short_title(q)
     pr = sorted(float(v["price"]) for v in q["variants"])
     src = q["images"][0]["src"] if q["images"] else ""
-    return (f'<a class="card" href="/products/{q["handle"]}/"><img src="{esc(src)}?width=480" width="240" height="240" loading="lazy" alt="{esc(st)}">'
+    return (f'<a class="card" href="/products/{q["handle"]}/"><img src="{loc(src, 480)}" width="240" height="240" loading="lazy" alt="{esc(st)}">'
             f'<span class="ct">{esc(st)}</span><span class="cp">{fmt(pr[0])}{"+" if pr[0] != pr[-1] else ""}</span></a>')
 
 def main():
     src = sys.argv[1]
     products = json.load(open(src, encoding="utf-8"))["products"]
-    DEFAULT_OG[0] = next((p["images"][0]["src"] for p in products if p["product_type"] == "Smart Toilet" and p["images"]), products[0]["images"][0]["src"])
+    DEFAULT_OG[0] = SITE + loc(next((p["images"][0]["src"] for p in products if p["product_type"] == "Smart Toilet" and p["images"]), products[0]["images"][0]["src"]), 900)
     by = {p["handle"]: p for p in products}
     def price_of(handle):
         return fmt(min(float(v["price"]) for v in by[handle]["variants"]))
