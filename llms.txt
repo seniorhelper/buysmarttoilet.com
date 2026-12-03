@@ -45,10 +45,10 @@
 - [Smart Toilet Buying Guide 2026](https://buysmarttoilet.com/smart-toilet-buying-guide/): What smart toilets actually do, what they cost, and the three things that cause returns: the outlet, the rough-in and freight delivery.
 - [Will a Smart Toilet Fit? Rough-In & Outlet Checker](https://buysmarttoilet.com/will-it-fit/): Answer four questions about your bathroom and see which smart toilets and bidet seats fit before you order. Free tool.
 - [Smart Toilet & Bidet Seat Comparison Chart](https://buysmarttoilet.com/compare-smart-toilets/): Compare every smart toilet and bidet seat by heated seat, dryer, auto lid, outlet need, comfort height and shipping. Filterable chart.
-- [Do Smart Toilets Need an Outlet? GFCI Requirements](https://buysmarttoilet.com/smart-toilet-electrical-requirements/): Every smart toilet and electric bidet seat needs a GFCI outlet. How to check in 30 seconds, what adding one involves, and no-power options.
 - [Comfort Height & Accessible Toilets](https://buysmarttoilet.com/comfort-height-accessible-toilets/): Seat height, 800 lb capacity seats and why a bidet can preserve independence. Plain guidance from the accessible bath trade.
 - [Toilet Water Savings Calculator](https://buysmarttoilet.com/water-savings-calculator/): Calculate what replacing an old toilet saves in gallons and dollars, with an honest payback estimate.
 - [Upflush Toilet Distance Calculator](https://buysmarttoilet.com/upflush-calculator/): Enter your vertical rise and horizontal run and see whether a macerating toilet reaches your sewer stack. Free calculator.
+- [Smart Toilet Outlet Requirements](https://buysmarttoilet.com/smart-toilet-outlet-requirements/): Smart toilets and bidet seats need a grounded, GFCI-protected 120V outlet in cord reach, usually behind the toilet. Code rules, power draw, a 10-minute check.
 
 ## Policies
 

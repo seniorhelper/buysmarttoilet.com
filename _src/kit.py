@@ -20,9 +20,6 @@ PAGES = {
     "compare-smart-toilets": ("/compare-smart-toilets/", "Smart Toilet & Bidet Seat Comparison Chart: 10 Models",
         "Compare every smart toilet and bidet seat by heated seat, dryer, auto lid, outlet need, comfort height and shipping. Filterable chart.",
         "Compare models", "tool"),
-    "smart-toilet-electrical-requirements": ("/smart-toilet-electrical-requirements/", "Do Smart Toilets Need an Outlet? GFCI Requirements",
-        "Every smart toilet and electric bidet seat needs a GFCI outlet. How to check in 30 seconds, what adding one involves, and no-power options.",
-        "Electrical requirements", "guide"),
     "comfort-height-accessible-toilets": ("/comfort-height-accessible-toilets/", "Comfort Height & Accessible Toilets: What Actually Helps",
         "Seat height, 800 lb capacity seats and why a bidet can preserve independence. Plain guidance from the accessible bath trade.",
         "Comfort height toilets", "guide"),
@@ -49,6 +46,8 @@ PAGES = {
 # Old Shopify page handles used inside the kit copy -> our paths.
 LINKS = {h: v[0] for h, v in PAGES.items()}
 LINKS.update({
+    # The Nov 17 outlet guide (NEC citations) replaces the kit's electrical page.
+    "smart-toilet-electrical-requirements": "/smart-toilet-outlet-requirements/",
     "smart-toilet-vs-bidet-seat": "/smart-toilet-vs-bidet-seat/",
     "upflush-toilet-basement-guide": "/upflush-toilet-basement/",
     "contact": "/pages/contact/",
@@ -110,6 +109,7 @@ def load(handle, phone_txt, phone_tel, tools_dir):
     raw = raw.replace("tel:18004818638", "tel:" + phone_tel).replace("1-800-481-8638", phone_txt)
     for old, new in FIXES:
         raw = raw.replace(old, new)
+    raw = raw.replace(" &mdash; ", ", ").replace(" — ", ", ").replace("—", ", ")  # house style: no em dashes
     faq = _faq_from_details(raw)
     return raw.strip() + "\n" + js_tag, faq
 

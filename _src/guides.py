@@ -42,7 +42,7 @@ def home(products, fmt, shop_html, phone, tel, live):
     return f"""
 <section class="hero">
   <p class="eyebrow">Authorized ANZZI dealer · Run by Aging Safely Baths</p>
-  <h1>Smart toilets and bidet seats, explained plainly</h1>
+  <h1>Smart toilets and bidet seats, without the guesswork</h1>
   <p class="lede">Most people don't need a $1,200 smart toilet. Some do. We sell both, plus comfort-height, upflush and heavy-duty options, and we'll tell you which one actually fits your bathroom, your outlet and the person using it.</p>
   <div class="cta-row"><a class="btn" href="/#shop">Shop smart toilets</a><a class="btn btn-ghost" href="/will-it-fit/">Will it fit? 2-minute check</a></div>
   <p class="note">{note}</p>
@@ -92,6 +92,8 @@ def home(products, fmt, shop_html, phone, tel, live):
     <li><strong>Inspect on arrival.</strong> For freight, check the crate before you sign. <a href="/shipping/">Here's how</a>.</li>
   </ol>
 </section>
+
+<p class="note">Smart toilet features can make the bathroom easier, but they do not remove the risk of a fall. For some people, a caregiver's help is still the best option. We compare models plainly so you can make an informed decision.</p>
 
 <section class="homefaq" aria-labelledby="hf-h">
   <h2 id="hf-h">Quick answers</h2>
@@ -149,7 +151,7 @@ GUIDES = [
 
 <h2>Two checks before you buy either one</h2>
 <p><strong>1. Bowl shape.</strong> Seats come in round and elongated, and the wrong one won't seal. Use our <a href="/round-vs-elongated-toilet/">round vs elongated fit checker</a>.</p>
-<p><strong>2. The outlet.</strong> Electric seats and smart toilets plug in, and a bathroom outlet should be GFCI-protected. If there's no outlet within reach of the cord, either budget for an electrician or go manual. Follow the manufacturer's manual on extension cords; brands differ, and several say not to use one at all.</p>
+<p><strong>2. The outlet.</strong> Electric seats and smart toilets plug in, and a bathroom outlet should be GFCI-protected. If there's no outlet within reach of the cord, either budget for an electrician or go manual. Follow the manufacturer's manual on extension cords; brands differ, and several say not to use one at all. Our guide to <a href="/smart-toilet-outlet-requirements/">smart toilet outlet requirements</a> walks through the code rules and a 10-minute check.</p>
 
 <h2>A middle path a lot of people miss</h2>
 <p>A new comfort-height toilet plus an electric bidet seat. For example, the {P("anzzi-two-piece-ada-toilet","ADA comfort-height toilet")} with the {P("anzzi-smart-bidet-seat-107","Smart Bidet Seat 107")}. You get the right seat height for aging knees, a water-efficient flush and the warm-water features, and if the seat ever fails you replace a seat, not a toilet.</p>
@@ -189,7 +191,7 @@ GUIDES = [
 
 <h2>Good combinations by situation</h2>
 <h3>Living alone, still fairly mobile</h3>
-<p>A comfort-height toilet with a soft-close seat, plus a {P("minnow-manual-bidet-seat","manual bidet seat")} if there's no outlet. Simple, nothing to charge or reset.</p>
+<p>A comfort-height toilet with a soft-close seat, plus a {P("minnow-manual-bidet-seat","manual bidet seat")} if there's no outlet. Simple, nothing to charge or reset. (Not sure? See <a href="/smart-toilet-outlet-requirements/">what outlet a smart toilet needs</a>.)</p>
 <h3>Limited reach or shoulder pain</h3>
 <p>An electric seat with a wireless remote and warm-air dryer, like the {P("anzzi-smart-bidet-seat-auto-lid","Smart Bidet Seat with auto lid")}. The dryer and the wash do the reaching. Mount the remote where it's visible from the seat.</p>
 <h3>Heavier user, or a seat that keeps shifting</h3>
@@ -396,6 +398,16 @@ def static_pages(products, fmt, lead, phone, tel, seller):
 <p>Our catalog is ANZZI products, bought through ANZZI's dealer program. We are an independent dealer, not ANZZI, and manufacturer warranties are provided by the manufacturer as described on each product page and in the product manual.</p>
 <h2>How ordering works</h2>
 <p>Call <a href="tel:{tel}">{phone}</a> or <a href="/pages/contact/">request a quote</a>. We confirm price, stock and delivery for your ZIP code, then email a secure Stripe invoice.</p>
+<p>Phone hours: 7am to 8pm Mountain, 7 days.</p>
+<h2>What we check before we quote</h2>
+<p>Most returns on toilets and bidet seats come from three mismatches, so we ask about them up front:</p>
+<ul>
+<li><strong>Bowl shape.</strong> Round and elongated seats are not interchangeable. Our <a href="/round-vs-elongated-toilet/">one-minute fit checker</a> settles it.</li>
+<li><strong>Power.</strong> Heated seats and smart toilets need a grounded, GFCI-protected outlet within reach of the cord. See <a href="/smart-toilet-outlet-requirements/">smart toilet outlet requirements</a>.</li>
+<li><strong>Delivery.</strong> Toilets ship by LTL freight to the curb, so someone needs to be home to inspect the crate. Seats ship as small parcels.</li>
+</ul>
+<h2>How we write the guides</h2>
+<p>Product specifications on this site come from the manufacturer's own product pages and spec sheets, and we say when a number comes from somewhere else. Where a spec isn't published, we leave it out rather than guess, and we'll get you the spec sheet for the exact SKU on request. Prices are listed as checked on the date shown and are confirmed in writing before you pay.</p>
 <h2>Who you're dealing with</h2>
 <p>{seller} sells and installs walk-in tubs and accessible showers for older adults, which is why our guides start with safety, seat height and the person using the bathroom. See <a href="/comfort-height-accessible-toilets/">comfort height toilets</a> and <a href="/smart-toilet-for-seniors/">choosing a toilet for an older adult</a>.</p>
 </article>"""},

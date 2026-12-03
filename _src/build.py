@@ -11,6 +11,7 @@ Never add dealer cost to any file in this repo (it is public).
 import html, json, os, re, sys, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LIABILITY = "Not medical advice. Talk with your doctor or an occupational therapist about your needs. No bathing product removes all risk."
 SRC = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SRC)
 import guides  # noqa: E402
@@ -152,7 +153,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, og_img=None, noindex
     <div><p class="fh">Guides &amp; tools</p><ul>
       <li><a href="/smart-toilet-buying-guide/">Smart toilet buying guide</a></li>
       <li><a href="/smart-toilet-vs-bidet-seat/">Smart toilet or bidet seat?</a></li>
-      <li><a href="/smart-toilet-electrical-requirements/">Outlet and GFCI needs</a></li>
+      <li><a href="/smart-toilet-outlet-requirements/">Smart toilet outlet requirements</a></li>
       <li><a href="/comfort-height-accessible-toilets/">Comfort height toilets</a></li>
       <li><a href="/upflush-calculator/">Upflush calculator</a></li>
       <li><a href="/guides/">All guides</a></li></ul></div>
@@ -160,6 +161,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, og_img=None, noindex
       <li><a href="/shipping/">Shipping</a></li><li><a href="/returns/">Returns</a></li><li><a href="/warranty/">Warranty</a></li>
       <li><a href="/faq/">FAQ</a></li><li><a href="/terms/">Terms of sale</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/about/">About</a></li></ul></div>
   </div>
+  <p class="wrap small liability-note">{LIABILITY}</p>
   <p class="wrap small">Prices checked {PRICE_DATE}. Delivery cost and timing are confirmed for your ZIP code before you pay. ANZZI and ENVO are trademarks of their owner, used to identify the products we sell. &copy; 2026 {LEGAL}.</p>
 </footer>
 </body>
@@ -251,7 +253,7 @@ def product_page(p, all_products):
     </div>
     <div class="buy">
       <p class="eyebrow">{esc(p["vendor"])} · {esc(p["product_type"])}</p>
-      <h1>{esc(p["title"])}</h1>
+      <h1>{esc(p.get("display_title", p["title"]))}</h1>
       <p class="price"><span id="price">{fmt(first["price"]) if len(vs) > 1 else price_txt}</span></p>
       <p class="sku">SKU <span id="sku">{esc(first["sku"])}</span></p>
       {radios}
@@ -259,7 +261,7 @@ def product_page(p, all_products):
       <p class="note">{note} Prices checked {PRICE_DATE}.</p>
       <ul class="facts">
         <li><strong>{esc(ship_label)}</strong>{(' · ' + esc(weight)) if weight else ''}. <a href="/shipping/">How delivery works</a></li>
-        <li>{'Needs a GFCI outlet near the toilet. <a href="/smart-toilet-electrical-requirements/">Check yours</a>' if elec else 'No electricity needed'}</li>
+        <li>{'Needs a GFCI outlet near the toilet. <a href="/smart-toilet-outlet-requirements/">Check yours</a>' if elec else 'No electricity needed'}</li>
         <li>Not sure it fits? <a href="/will-it-fit/">Run the 2-minute fit check</a></li>
         <li>Sold by {SELLER}, authorized ANZZI dealer · <a href="/returns/">Returns</a> · <a href="/warranty/">Warranty</a></li>
       </ul>
@@ -286,12 +288,12 @@ def product_page(p, all_products):
              "url": SITE + path, "priceValidUntil": "2026-12-31", "seller": {"@id": ORG_ID}}
         return o
     if len(vs) > 1:
-        schema = {"@context": "https://schema.org", "@type": "ProductGroup", "name": p["title"], "productGroupID": h,
+        schema = {"@context": "https://schema.org", "@type": "ProductGroup", "name": p.get("display_title", p["title"]), "productGroupID": h,
                   "brand": {"@type": "Brand", "name": p["vendor"]}, "description": desc_txt[:500], "image": images, "url": SITE + path,
                   "hasVariant": [{"@type": "Product", "name": f'{st} ({vname(v, st)})', "sku": v["sku"], "mpn": v["sku"],
                                   "image": images[0] if images else None, "offers": offer(v)} for v in vs]}
     else:
-        schema = {"@context": "https://schema.org", "@type": "Product", "name": p["title"], "brand": {"@type": "Brand", "name": p["vendor"]},
+        schema = {"@context": "https://schema.org", "@type": "Product", "name": p.get("display_title", p["title"]), "brand": {"@type": "Brand", "name": p["vendor"]},
                   "image": images, "description": desc_txt[:500], "sku": first["sku"], "mpn": first["sku"], "offers": offer(first)}
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
@@ -496,6 +498,12 @@ Sitemap: https://buysmarttoilet.com/sitemap.xml
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(SRC, "data", "products.json")
     products = json.load(open(src, encoding="utf-8"))["products"]
+    # Nov 17 audit edits (unverified specs removed, no em dashes) live in body_overrides.json.
+    ov = json.load(open(os.path.join(SRC, "data", "body_overrides.json"), encoding="utf-8"))
+    for p in products:
+        if p["handle"] in ov:
+            p["body_html"] = ov[p["handle"]]
+            p["display_title"] = html.unescape(ov[p["handle"] + "#title"])
     if not CAT.get("show_compare_at"):
         for p in products:
             for v in p["variants"]:
@@ -538,7 +546,7 @@ def main():
     home_body = guides.home(products, fmt, "".join(sections), PHONE, TEL, CHECKOUT_LIVE)
     itemlist = {"@context": "https://schema.org", "@type": "ItemList", "name": "Products", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/products/{p['handle']}/", "name": short_title(p)} for i, p in enumerate(products)]}
-    write("/", page("/", "Smart Toilets & Bidet Seats, Explained Plainly | Buy Smart Toilet",
+    write("/", page("/", "Smart Toilets & Bidet Seats: Fit, Outlet and Price | Buy Smart Toilet",
                     "ANZZI smart toilets, bidet seats, comfort-height and upflush toilets from an authorized dealer, with straight answers on fit, power and price.",
                     home_body, [ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/", "publisher": {"@id": ORG_ID}}, itemlist], None))
     urls.insert(0, "/")
@@ -548,6 +556,15 @@ def main():
                               [("/", "Home"), ("/guides/", "Guides"), (g["path"], g["crumb"])], og_type="article"))
         urls.append(g["path"])
     kitp = kit_pages(urls, products)
+    # Nov 17 outlet guide, kept as written and rendered in the current layout.
+    op = "/smart-toilet-outlet-requirements/"
+    meta = json.load(open(os.path.join(SRC, "pages", "smart-toilet-outlet-requirements.json"), encoding="utf-8"))
+    obody = open(os.path.join(SRC, "pages", "smart-toilet-outlet-requirements.html"), encoding="utf-8").read()
+    write(op, page(op, meta["title"], meta["desc"], obody, meta["schema"], [("/", "Home"), ("/guides/", "Guides"), (op, "Outlet requirements")], og_type="article"))
+    urls.append(op)
+    kitp.append((op, meta["title"], meta["desc"], "guide", obody))
+    for old in ("/smart-toilet-electrical-requirements/", "/pages/smart-toilet-electrical-requirements/"):
+        write(old, redirect_stub(op))
     extra_hub = [(path, text_of(re.search(r"<h1>(.*?)</h1>", body, re.S).group(1)) if re.search(r"<h1>", body) else title, desc)
                  for path, title, desc, kind, body in kitp if kind in ("guide", "tool")]
     write("/guides/", page("/guides/", "Smart Toilet & Bidet Seat Guides and Tools | Buy Smart Toilet",

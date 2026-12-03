@@ -92,7 +92,7 @@
       h+='<div class="bst-stop"><b>No outlet \u2014 electric models excluded</b>'+
          '<p>We left out every smart toilet and electric bidet seat, because none of them will work without power. '+
          'The items above genuinely run without it. If you\u2019d rather add an outlet, get an electrician\u2019s quote '+
-         '<em>before</em> ordering \u2014 <a href="/smart-toilet-electrical-requirements/">here\u2019s what\u2019s involved</a>.</p></div>';
+         '<em>before</em> ordering \u2014 <a href="/smart-toilet-outlet-requirements/">here\u2019s what\u2019s involved</a>.</p></div>';
     }
     if(state.outlet==='unsure'){
       h+='<div class="bst-warn"><b>Check the outlet before you order</b>'+
