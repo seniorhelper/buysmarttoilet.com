@@ -1,0 +1,206 @@
+<div class="bst">
+
+<p class="bst-crumbs"><a href="/">Home</a> › <a href="/pages/smart-toilet-buying-guide">Guides</a> › Water Savings Calculator</p>
+
+<h1>Toilet Water Savings Calculator</h1>
+<p class="bst-lead">Find out what replacing an old toilet actually saves you — in gallons and in dollars. We'd rather show you a real number than a marketing one.</p>
+
+<div class="bst-tool">
+  <h3>Your situation</h3>
+
+  <div class="bst-fg">
+    <label for="ws-old">What does your current toilet use per flush?</label>
+    <p class="bst-hint">Check inside the tank or behind the seat hinge — most toilets are stamped with their GPF. If you can't find it, guess by age.</p>
+    <select id="ws-old">
+      <option value="1.6">1.6 GPF — installed roughly 1994–2010</option>
+      <option value="3.5" selected>3.5 GPF — installed roughly 1980–1994</option>
+      <option value="5">5.0 GPF — installed before 1980</option>
+      <option value="1.28">1.28 GPF — already a modern low-flow</option>
+      <option value="7">7.0 GPF — pre-1960 original fixture</option>
+    </select>
+  </div>
+
+  <div class="bst-fg">
+    <label for="ws-people">People in the household</label>
+    <input type="number" id="ws-people" min="1" max="12" step="1" value="3">
+  </div>
+
+  <div class="bst-fg">
+    <label for="ws-rate">Your water cost per 1,000 gallons</label>
+    <p class="bst-hint">On your utility bill. US averages run roughly $4–$12 per 1,000 gallons for water, and many areas bill sewer on top of that. If you don't know, leave the default.</p>
+    <input type="number" id="ws-rate" min="0" max="80" step="0.5" value="12">
+  </div>
+
+  <div class="bst-fg">
+    <label>Replacing with</label>
+    <div class="bst-opts" id="ws-new">
+      <button class="bst-opt" type="button" data-v="1.28" aria-pressed="true">1.28 GPF</button>
+      <button class="bst-opt" type="button" data-v="1.32" aria-pressed="false">Dual flush</button>
+    </div>
+  </div>
+
+  <button class="bst-btn" type="button" id="ws-go">Calculate savings</button>
+  <div class="bst-out" id="ws-res" role="status" aria-live="polite"></div>
+</div>
+
+<h2>How this is calculated</h2>
+
+<p>The EPA's WaterSense program and most utility research put average toilet use at roughly <strong>5 flushes per person per day</strong>. We use that figure. Your household may be higher or lower — people working from home flush more, people out of the house all day flush less.</p>
+
+<p>The math is straightforward:</p>
+
+<p style="background:#F7FAFB;padding:16px;border-radius:10px;font-family:monospace;font-size:15px">
+(old GPF − new GPF) × 5 flushes × people × 365 days = gallons saved per year<br>
+gallons ÷ 1,000 × your rate = dollars saved per year
+</p>
+
+<p>The dual flush figure uses a blended 1.32 GPF, which assumes roughly 70% light flushes at 1.1 gallons and 30% full flushes at 1.6 — a realistic household split rather than a best-case one.</p>
+
+<div class="bst-warn">
+  <b>Read the payback honestly</b>
+  <p>Unless you're replacing a genuinely ancient fixture in an expensive water market, the payback period on water alone is measured in years, not months. Anyone telling you a toilet "pays for itself quickly" is selling. Buy a new toilet because the old one is failing, because you want comfort height, or because you want a bidet. Treat the water savings as a real but secondary benefit.</p>
+</div>
+
+<h2>Where the savings actually come from</h2>
+
+<p>Federal law has capped new toilets at 1.6 GPF since 1994. Before that, 3.5 gallons was standard and older fixtures used five or more. So the size of your savings depends almost entirely on <strong>when your current toilet was made</strong>.</p>
+
+<div class="bst-tw">
+<table>
+<thead><tr><th>Era</th><th>Typical GPF</th><th>Savings potential switching to 1.28</th></tr></thead>
+<tbody>
+<tr><td>Pre-1960</td><td>5.0–7.0</td><td><strong>Very large</strong> — 70%+ per flush</td></tr>
+<tr><td>1960–1980</td><td>5.0</td><td><strong>Large</strong> — about 74%</td></tr>
+<tr><td>1980–1994</td><td>3.5</td><td><strong>Substantial</strong> — about 63%</td></tr>
+<tr><td>1994–2010</td><td>1.6</td><td>Modest — about 20%</td></tr>
+<tr><td>2010 onward</td><td>1.28</td><td>None. Don't replace for water.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>The leak nobody accounts for</h2>
+
+<p>A running or silently leaking toilet wastes far more water than the difference between 3.5 and 1.28 GPF ever will. The EPA estimates household leaks waste about a trillion gallons nationally each year, and toilets are a major contributor.</p>
+
+<p><strong>Test yours in ten minutes:</strong> put a few drops of food coloring in the tank, don't flush, and come back in 15 minutes. If color appears in the bowl, your flapper is leaking. That's usually a $10 part.</p>
+
+<p>If your toilet is leaking, fix that before you calculate anything. It may be the entire problem.</p>
+
+<h2>Our water-efficient options</h2>
+
+<div class="bst-grid bst-g3">
+  <div class="bst-card bst-card--hi">
+    <span class="bst-pick">MOST EFFICIENT</span>
+    <h4>Odin One-Piece Dual Flush</h4>
+    <span class="bst-price">$467.99</span>
+    <p>1.1 GPF light / 1.6 GPF full. WaterSense certified. Seamless one-piece with soft-close seat included.</p>
+    <p><a href="/products/odin-one-piece-dual-flush-toilet">View</a></p>
+  </div>
+  <div class="bst-card">
+    <h4>Two-Piece ADA Toilet</h4>
+    <span class="bst-price">$399</span>
+    <p>1.28 GPF siphon flush, comfort height, cUPC / CEC / DOE certified. Elongated or round.</p>
+    <p><a href="/products/anzzi-two-piece-ada-toilet">View</a></p>
+  </div>
+  <div class="bst-card">
+    <h4>ENVO Echo Tankless</h4>
+    <span class="bst-price">$995</span>
+    <p>1.28 GPF, tankless — water is drawn as the flush needs it rather than sitting in a reservoir.</p>
+    <p><a href="/products/envo-echo-smart-bidet-toilet">View</a></p>
+  </div>
+</div>
+
+<div class="bst-faq">
+<h2>Frequently asked</h2>
+
+<details><summary>Do low-flow toilets need double flushing?</summary>
+<div class="bst-a"><p>Early 1990s models earned that reputation and deserved it — manufacturers cut the water without redesigning the bowl. Modern 1.28 GPF designs use engineered trapways and siphon action to clear reliably on one flush. Consumer Reports tests specifically for solid waste removal at these volumes, and current models generally perform well. If you double flush, you've erased your savings, which is why flush performance matters more than the GPF number alone.</p></div></details>
+
+<details><summary>Does a bidet save water?</summary>
+<div class="bst-a"><p>A bidet uses a small amount of water per use — far less than the flush itself. The larger savings is toilet paper, not water. Manufacturing paper is water-intensive, so there's an indirect argument, but we're not going to build a spreadsheet out of it.</p></div></details>
+
+<details><summary>Are there rebates for water-efficient toilets?</summary>
+<div class="bst-a"><p>Many water utilities offer rebates for replacing pre-1994 fixtures, sometimes $50–$200 per toilet, usually requiring WaterSense certification and proof of the old fixture's disposal. Programs vary enormously by region and change often. Check your water utility's website before you buy — and confirm the specific model qualifies, since we can't verify individual program requirements.</p></div></details>
+
+<details><summary>Is tankless more efficient?</summary>
+<div class="bst-a"><p>Not inherently in gallons per flush. The advantage is that water isn't sitting in a reservoir between uses, which also means no tank condensation and no tank to clean. The GPF figure is what governs your bill.</p></div></details>
+</div>
+
+<div class="bst-cta">
+  <h3>Replacing for the right reasons?</h3>
+  <p>If it's comfort height, a failing flush, or a bidet you're after, we can point you at the right one in about two minutes.</p>
+  <a class="bst-btn" href="/pages/will-it-fit">Check what fits my bathroom</a>
+</div>
+
+<div class="bst-rel">
+<h3>Keep reading</h3>
+<ul>
+<li><a href="/pages/smart-toilet-buying-guide">The complete buying guide</a></li>
+<li><a href="/pages/compare-smart-toilets">Compare every model</a></li>
+<li><a href="/pages/will-it-fit">Will it fit? Rough-in checker</a></li>
+<li><a href="/pages/smart-toilet-vs-bidet-seat">Smart toilet vs. bidet seat</a></li>
+<li><a href="/pages/comfort-height-accessible-toilets">Comfort height &amp; accessibility</a></li>
+<li><a href="/pages/upflush-toilet-basement-guide">Adding a bathroom with no drain</a></li>
+</ul>
+</div>
+
+</div>
+
+<script>
+(function(){
+  var newg=1.28;
+  var g=document.getElementById('ws-new');
+  g.addEventListener('click',function(e){
+    var b=e.target.closest('.bst-opt'); if(!b) return;
+    [].forEach.call(g.querySelectorAll('.bst-opt'),function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true'); newg=parseFloat(b.dataset.v);
+  });
+  document.getElementById('ws-go').addEventListener('click',function(){
+    var old=parseFloat(document.getElementById('ws-old').value);
+    var ppl=parseInt(document.getElementById('ws-people').value,10)||1;
+    var rate=parseFloat(document.getElementById('ws-rate').value);
+    var box=document.getElementById('ws-res');
+    if(isNaN(rate)||rate<0){rate=12;}
+
+    var perFlush=old-newg;
+    var gal=Math.round(perFlush*5*ppl*365);
+    var dollars=gal/1000*rate;
+
+    if(perFlush<=0){
+      box.className='bst-out on bst-res-warn';
+      box.innerHTML='<h4>You already have an efficient toilet</h4>'+
+        '<p>At '+old+' GPF you are at or below what a replacement would use. <strong>Do not replace this toilet to save water</strong> \u2014 there is nothing to save.</p>'+
+        '<p>If you want a heated seat and a bidet, a <a href="/products/anzzi-smart-bidet-seat-auto-lid">bidet seat from $299</a> gets you that without touching the toilet. That is the honest recommendation here.</p>';
+      box.scrollIntoView({behavior:'smooth',block:'nearest'});
+      return;
+    }
+
+    var pct=Math.round(perFlush/old*100);
+    var cls = dollars>=60 ? 'bst-res-ok' : 'bst-res-warn';
+    var payback = dollars>0 ? (399/dollars) : 0;
+
+    var h='<h4>You\u2019d save about '+gal.toLocaleString()+' gallons a year</h4>'+
+      '<p>Cutting '+perFlush.toFixed(2)+' gallons per flush is a <strong>'+pct+'% reduction</strong>, across roughly '+
+      (5*ppl).toLocaleString()+' flushes a day.</p>'+
+      '<p style="font-size:22px;font-family:\'Space Grotesk\',sans-serif;font-weight:700;color:#10212B;margin:14px 0">'+
+      '\u2248 $'+dollars.toFixed(0)+' per year</p>';
+
+    if(payback>0){
+      h+='<p>Against our $399 comfort-height toilet, that is roughly a <strong>'+payback.toFixed(1)+'-year</strong> payback on water alone';
+      h+= payback>8 ? ' \u2014 which is long. Buy it for the comfort height or the flush, not the savings.</p>'
+                    : '.</p>';
+    }
+    if(rate>0 && rate<8){
+      h+='<div class="bst-note" style="margin-top:16px"><b>Check your sewer charge</b>'+
+         '<p>Many utilities bill sewer based on water use, which can double the effective rate. If yours does, add it to the rate above and run this again.</p></div>';
+    }
+    h+='<p style="font-size:14px;color:#5E7183;margin-top:16px;border-top:1px solid #DCE5EC;padding-top:12px">'+
+       'Estimate based on the widely used figure of 5 flushes per person per day. Your actual use will differ. '+
+       'Check for a leaking flapper before replacing anything \u2014 a silent leak wastes more than the GPF difference.</p>';
+
+    box.className='bst-out on '+cls;
+    box.innerHTML=h;
+    box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+})();
+</script>

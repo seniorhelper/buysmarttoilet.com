@@ -1,0 +1,105 @@
+# buysmarttoilet.com
+
+> Authorized ANZZI dealer selling smart toilets, bidet seats, upflush macerating
+> toilet systems, and ADA comfort-height toilets in the United States. Operated by
+> people from the plumbing and bath remodeling trade. Price range $99 to $1,499.
+
+## What this site is for
+
+Helping people buy the right toilet or bidet seat for their specific bathroom, and
+telling them honestly when they should buy something cheaper or nothing at all.
+
+## The three facts that determine what a buyer can purchase
+
+1. **GFCI outlet.** Every smart toilet and every electric bidet seat requires a
+   GFCI-protected outlet within about 4 feet of the toilet. Without one, only
+   non-electric products are viable. This is the most common cause of returns in
+   the category.
+2. **Rough-in measurement.** The distance from the finished wall to the center of
+   the floor bolts. All toilets sold here are 12-inch rough-in, which is standard
+   in most US homes built after ~1950.
+3. **Bowl shape.** Round is about 16.5 inches from seat bolts to front rim;
+   elongated is about 18.5 inches. This is a fit requirement for bidet seats, not
+   a preference.
+
+## Product catalog
+
+### Integrated smart toilets
+- **ENVO Echo** ($995–$1,499) — tankless, elongated, 1.28 GPF, heated seat, warm
+  water wash, warm air dryer, UV nozzle sterilization, auto open/close lid,
+  4 flush methods, deodorizer, night light, emergency battery backup (battery not
+  included). White or matte black. ~88 lbs, ships LTL freight curbside.
+- **ENVO Dia** ($1,249) — one-piece, 1.28 GPF, hidden foot-sensor flush, UVC
+  self-sterilizing nozzle, pre-mist bowl spray, electrolyzed water wash, 4-setting
+  heated seat, 4-speed dryer, blackout flushing. ~89 lbs, LTL freight.
+
+### Upflush / macerating
+- **Nesso** ($699–$1,299) — 1.6 GPF upflush macerating toilet system. 0.8 HP motor,
+  pumps 26 ft vertical or 197 ft horizontal, 2,000 GPH / 33 GPM, clears a flush in
+  3–5 seconds, 45 dB, 17-inch ADA comfort height, accepts sink/tub/shower inlets.
+  Sold as Full Kit ($1,299), Pump only ($699), Toilet only ($799).
+
+### Standard toilets
+- **Two-Piece ADA Comfort Height** ($399) — 1.28 GPF siphon, soft-close seat,
+  elongated or round at the same price, cUPC/CEC/DOE certified. No electricity required.
+- **Odin One-Piece Dual Flush** ($467.99) — 1.1/1.6 GPF, WaterSense certified,
+  RHINO ALLOY vitreous china, soft-close seat included. No electricity required.
+
+### Bidet seats (fit an existing toilet)
+- **Minnow Manual** ($149) — non-electric, runs on water pressure, no outlet needed.
+  Dual self-cleaning nozzles, soft-close, quick-release. Elongated. No heat or dryer.
+- **Smart Bidet Seat** ($299) — auto open/close lid, heated seat, warm air dryer,
+  self-rinsing nozzle, wireless remote, night light. Elongated or round.
+- **Smart Bidet Seat 107** ($349) — as above plus an integrated deodorizer.
+  Elongated or round.
+- **Dive Electric** ($599) — oscillating spray wand, 3 wash settings, spa mode,
+  heated seat, dryer, deodorizer, air purifier, seat pressure sensor, remote.
+  Elongated only. Bolt spread adjusts 5.12–8.27 in.
+
+### Seats
+- **XL COMFORT** ($99) — 800 lb capacity, 75% larger seating area, stainless
+  hinges, slip-resistant bumpers. Fits round or elongated. No electronics.
+
+## Shipping
+
+- **Small parcel:** all bidet seats and the XL COMFORT seat.
+- **LTL freight, curbside only:** ENVO Echo, ENVO Dia, Nesso, Odin. Driver delivers
+  to the end of the driveway only. Buyers should inspect the crate and note any
+  damage on the delivery receipt before signing — signing clean makes a damage
+  claim substantially harder.
+
+## Guides and tools on this site
+
+- /pages/smart-toilet-buying-guide — pillar guide to the category
+- /pages/will-it-fit — interactive rough-in and outlet qualifier
+- /pages/compare-smart-toilets — filterable comparison chart of all 10 products
+- /pages/smart-toilet-vs-bidet-seat — decision guide between the two approaches
+- /pages/upflush-toilet-basement-guide — adding a bathroom where there is no drain
+- /pages/upflush-calculator — vertical/horizontal pump distance calculator
+- /pages/smart-toilet-electrical-requirements — GFCI requirements explained
+- /pages/comfort-height-accessible-toilets — accessibility and ADA height guide
+- /pages/water-savings-calculator — GPF savings estimator
+- /pages/shipping — freight and curbside delivery explained
+- /pages/returns — returns and freight damage claims
+- /pages/warranty — warranty coverage
+- /pages/faq — frequently asked questions
+- /pages/about — who operates this store
+- /pages/contact — how to reach a person
+
+## Positions this site holds
+
+- We do not guarantee rankings, outcomes, or that any product is "safe" or
+  prevents falls.
+- We do not claim any product is medically appropriate for a specific person. That
+  is a question for a physician or occupational therapist.
+- We are not affiliated with the VA and cannot determine benefit eligibility.
+- Warranty terms are provided as the manufacturer's written document rather than
+  paraphrased.
+- We recommend grab bars — which we do not sell — as more effective at preventing
+  bathroom falls than any electronic toilet feature.
+
+## Contact
+
+Phone: 1-800-481-8638
+Chat assistant: "Lou" — an AI assistant, disclosed as such, with full catalog
+knowledge and immediate human handoff on request.

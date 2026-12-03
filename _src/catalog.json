@@ -1,0 +1,72 @@
+{
+  "_readme": "Public store settings. NEVER put dealer cost, Stripe keys or anything private here: this repo is public. Checkout today = quote form or phone, then Zach sends a private Stripe invoice (Zach's security rule: no public static Buy buttons, after the 2026-10 card-testing attack). payment_links stay unused unless Zach approves public Stripe Payment Links in his own words AND sets allow_public_payment_links to true.",
+  "seller": "Aging Safely Baths",
+  "phone_txt": "1-888-779-2284",
+  "phone_tel": "+18887792284",
+  "show_compare_at": false,
+  "payment_links": {
+    "TL-STFF950WH": "",
+    "TL-STFF950MB": "",
+    "TL-ST950WIFI-WH": "",
+    "TL-ST950WIFI-MB": "",
+    "TL-AZ19TWH": "",
+    "TL-AZ600MPWHKIT": "",
+    "TL-AZ600MPWH": "",
+    "TL-AZ600": "",
+    "TL-AZ070": "",
+    "TL-AZ071": "",
+    "T1-AZ056": "",
+    "TL-AZEB105B": "",
+    "TL-AZMB1101WH": "",
+    "TL-AZEB106UWH": "",
+    "TL-AZEB106VWH": "",
+    "TL-AZEB107UWH": "",
+    "TL-AZEB107VWH": "",
+    "T1-AZ301WH": ""
+  },
+  "shipping": {
+    "envo-echo-smart-bidet-toilet": [
+      "freight",
+      "about 88 lb"
+    ],
+    "envo-dia-smart-bidet-toilet": [
+      "freight",
+      "about 89 lb"
+    ],
+    "nesso-upflush-macerating-toilet": [
+      "freight",
+      "about 95 lb (full kit)"
+    ],
+    "odin-one-piece-dual-flush-toilet": [
+      "freight",
+      "about 70 lb"
+    ],
+    "anzzi-two-piece-ada-toilet": [
+      "confirm",
+      ""
+    ],
+    "xl-comfort-round-toilet-seat": [
+      "parcel",
+      "about 14 lb"
+    ],
+    "minnow-manual-bidet-seat": [
+      "parcel",
+      "about 5 lb"
+    ],
+    "dive-smart-electric-bidet-seat": [
+      "parcel",
+      "about 9 lb"
+    ],
+    "anzzi-smart-bidet-seat-auto-lid": [
+      "parcel",
+      "about 9 lb"
+    ],
+    "anzzi-smart-bidet-seat-107": [
+      "parcel",
+      "about 9 lb"
+    ]
+  },
+  "allow_public_payment_links": false,
+  "payment_method_note": "Pay by secure Stripe invoice",
+  "seller_legal": "Aging Safely Baths & More, LLC"
+}

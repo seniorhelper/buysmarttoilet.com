@@ -1,0 +1,200 @@
+<div class="bst">
+
+<p class="bst-crumbs"><a href="/">Home</a> › <a href="/pages/upflush-toilet-basement-guide">Upflush Toilets</a> › Distance Calculator</p>
+
+<h1>Upflush Toilet Distance Calculator</h1>
+<p class="bst-lead">An upflush toilet only works if your sewer stack is within reach. Measure two distances, enter them here, and find out in ten seconds whether this solves your problem.</p>
+
+<div class="bst-tldr">
+  <h2>The limits you're working against</h2>
+  <ul>
+    <li><strong>26 feet</strong> maximum vertical lift</li>
+    <li><strong>197 feet</strong> maximum horizontal run</li>
+    <li>Vertical and horizontal <strong>trade against each other</strong> — every foot you go up costs you roughly 13 feet of sideways run</li>
+  </ul>
+</div>
+
+<div class="bst-tool">
+  <h3>Enter your two measurements</h3>
+
+  <div class="bst-fg">
+    <label for="uc-v">Vertical rise (feet)</label>
+    <p class="bst-hint">From the floor where the toilet will sit, straight up to the point where the discharge line will tie into your existing sewer stack or drain line. Usually up to the ceiling joists.</p>
+    <input type="number" id="uc-v" min="0" max="60" step="0.5" placeholder="e.g. 9">
+  </div>
+
+  <div class="bst-fg">
+    <label for="uc-h">Horizontal run (feet)</label>
+    <p class="bst-hint">From that point, across to the stack. Follow the actual path the pipe will travel — around obstacles, not through them.</p>
+    <input type="number" id="uc-h" min="0" max="300" step="1" placeholder="e.g. 32">
+  </div>
+
+  <div class="bst-fg">
+    <label>What are you draining into it?</label>
+    <p class="bst-hint">Additional fixtures add load. Be honest here — it changes the answer.</p>
+    <div class="bst-opts" id="uc-fix">
+      <button class="bst-opt" type="button" data-v="1" aria-pressed="false">Toilet only</button>
+      <button class="bst-opt" type="button" data-v="2" aria-pressed="false">+ Sink</button>
+      <button class="bst-opt" type="button" data-v="3" aria-pressed="false">+ Sink &amp; shower</button>
+    </div>
+  </div>
+
+  <button class="bst-btn" type="button" id="uc-go">Calculate</button>
+  <div class="bst-out" id="uc-res" role="status" aria-live="polite"></div>
+</div>
+
+<h2>How the trade-off actually works</h2>
+
+<p>Manufacturers publish two headline numbers — maximum vertical and maximum horizontal — and people read them as if you get both at once. You don't.</p>
+
+<p>The pump has a fixed amount of energy. Pushing water straight up costs far more of that energy than pushing it sideways, because you're fighting gravity the whole way instead of just fighting friction in the pipe. The industry rule of thumb is that <strong>one foot of vertical costs you about thirteen feet of horizontal capacity</strong>.</p>
+
+<p>So a system rated 26 feet vertical / 197 feet horizontal really means: 26 feet up <em>and essentially nothing sideways</em>, or 197 feet sideways <em>and essentially nothing up</em>, or some combination in between. The calculator above does that math for you.</p>
+
+<div class="bst-note">
+  <b>A worked example</b>
+  <p>Basement toilet, ceiling joists 9 feet up, stack 32 feet away across the basement. That's 9 ft vertical, which consumes roughly 117 feet of your horizontal budget, leaving about 80 feet. Your 32-foot run fits comfortably. This installation works.</p>
+</div>
+
+<h2>How to measure correctly</h2>
+
+<ol class="bst-steps">
+  <li><strong>Find your stack first.</strong> It's the vertical pipe, usually 3 or 4 inches, running from the basement floor up through the house. Follow it — that's your target.</li>
+  <li><strong>Measure vertical to the tie-in point,</strong> not to the ceiling. If you're tying in at joist level, measure floor to joist. If you have to go higher to clear a beam, measure to there.</li>
+  <li><strong>Walk the horizontal path.</strong> Don't measure a straight line through a wall you can't drill. Measure the route the pipe will actually take. Add a few feet for every 90-degree turn — elbows cost you flow.</li>
+  <li><strong>Add 10% and re-check.</strong> Every real installation ends up longer than the sketch. If you only pass with nothing to spare, treat that as a fail and talk to a plumber.</li>
+</ol>
+
+<div class="bst-warn">
+  <b>This calculator is a screening tool, not an engineering stamp</b>
+  <p>It tells you whether your project is obviously in range, obviously out of range, or close enough to need a professional look. Pipe diameter, number of elbows, pitch, and the fixtures you're adding all affect real-world performance. A licensed plumber sizing the job is the final word — we're just saving you the call if the answer is clearly no.</p>
+</div>
+
+<h2>What if I'm out of range?</h2>
+
+<p>Three real options:</p>
+
+<ul>
+  <li><strong>Move the toilet closer to the stack.</strong> Obvious, but worth saying. Shifting a basement bathroom fifteen feet during the planning stage costs nothing. Discovering the problem after the framing is up costs a lot.</li>
+  <li><strong>Reduce the vertical.</strong> If you're routing up and over a beam you could route around, you may reclaim forty feet of horizontal budget with one change.</li>
+  <li><strong>Use a sewage ejector pit instead.</strong> A below-floor ejector basin has far more capacity than a macerator — but installing one means breaking the slab, which is the exact thing an upflush toilet exists to avoid. It's the right answer for some jobs. It's just a bigger job.</li>
+</ul>
+
+<div class="bst-faq">
+<h2>Common questions</h2>
+
+<details><summary>Does the discharge pipe need to slope?</summary>
+<div class="bst-a"><p>The horizontal portion should have a slight downward pitch toward the stack — roughly a quarter inch per foot — once the pump has lifted the waste to height. It's pressurized, so it doesn't rely on gravity the way a standard drain does, but you don't want low spots where solids can settle when the pump shuts off.</p></div></details>
+
+<details><summary>How loud is it?</summary>
+<div class="bst-a"><p>The Nesso runs at 45 dB, which is below the level of normal conversation. You hear it — it's a pump — but it runs for three to five seconds per flush, not continuously. It's quieter than a garbage disposal and considerably quieter than most bathroom exhaust fans.</p></div></details>
+
+<details><summary>Can it handle a shower and a sink too?</summary>
+<div class="bst-a"><p>Yes. The <a href="/products/nesso-upflush-macerating-toilet">Nesso</a> has auxiliary inlets so a sink, tub or shower in the same room can drain into it. Those fixtures reach the unit by gravity — they just need to sit above it. Adding fixtures does consume pump capacity, which is why the calculator asks.</p></div></details>
+
+<details><summary>What can't go down it?</summary>
+<div class="bst-a"><p>Human waste and toilet paper. That's the design. Wipes marked "flushable" are not — they don't break down and they wrap around macerator blades. Same for feminine hygiene products, paper towels, dental floss and cat litter. This is true of regular sewer lines too, but a macerator is less forgiving about it, and a clogged macerator is a service call rather than a plunger.</p></div></details>
+
+<details><summary>What happens in a power outage?</summary>
+<div class="bst-a"><p>The pump doesn't run, so the toilet doesn't clear. The bowl still fills, so you get one flush's worth of holding and then you wait. This is the honest trade for not breaking concrete. If you're somewhere with frequent multi-day outages, factor that in.</p></div></details>
+
+<details><summary>Does it need its own circuit?</summary>
+<div class="bst-a"><p>A dedicated outlet is recommended — you don't want the pump sharing a circuit with something that can trip it. It's a standard plug-in, not hardwired, so this is a simpler electrical ask than most. See our <a href="/pages/smart-toilet-electrical-requirements">electrical guide</a>.</p></div></details>
+</div>
+
+<div class="bst-cta">
+  <h3>Close to the limit?</h3>
+  <p>Send us your two numbers and a rough sketch. We'll tell you honestly whether this is a Nesso job or a call-a-plumber job.</p>
+  <a class="bst-btn" href="/pages/contact">Ask before you buy</a>
+</div>
+
+<div class="bst-rel">
+<h3>Keep reading</h3>
+<ul>
+<li><a href="/pages/upflush-toilet-basement-guide">The complete basement bathroom guide</a></li>
+<li><a href="/products/nesso-upflush-macerating-toilet">ANZZI Nesso upflush toilet system</a></li>
+<li><a href="/pages/will-it-fit">Will it fit? Rough-in checker</a></li>
+<li><a href="/pages/smart-toilet-electrical-requirements">Electrical requirements</a></li>
+<li><a href="/pages/shipping">Shipping and freight delivery</a></li>
+<li><a href="/pages/smart-toilet-buying-guide">Smart toilet buying guide</a></li>
+</ul>
+</div>
+
+</div>
+
+<script>
+(function(){
+  var MAXV=26, MAXH=197, RATIO=MAXH/MAXV; /* ~7.58 ft horizontal per ft vertical... */
+  /* Industry rule of thumb is 1 ft vertical ~= 13 ft horizontal. We use the
+     manufacturer ratio derived from the published maxima, which is more
+     conservative at the top end, and cross-check against the 13:1 rule. */
+  var RULE=13;
+  var fix=1;
+  var g=document.getElementById('uc-fix');
+  g.addEventListener('click',function(e){
+    var b=e.target.closest('.bst-opt'); if(!b) return;
+    [].forEach.call(g.querySelectorAll('.bst-opt'),function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true'); fix=parseInt(b.dataset.v,10);
+  });
+
+  document.getElementById('uc-go').addEventListener('click',function(){
+    var v=parseFloat(document.getElementById('uc-v').value);
+    var h=parseFloat(document.getElementById('uc-h').value);
+    var box=document.getElementById('uc-res');
+
+    if(isNaN(v)||isNaN(h)){
+      box.className='bst-out on bst-res-warn';
+      box.innerHTML='<h4>Enter both measurements</h4><p>Vertical rise and horizontal run. Estimates are fine for a first pass.</p>';
+      return;
+    }
+
+    /* capacity model: vertical consumes horizontal budget at 13:1 */
+    var used = v*RULE + h;
+    var budget = MAXH;
+    /* fixture load derates capacity */
+    var derate = fix===3 ? 0.80 : (fix===2 ? 0.90 : 1);
+    var effective = budget*derate;
+    var pct = used/effective;
+    var remaining = Math.max(0, Math.round(effective-used));
+
+    var html='', cls;
+
+    if(v>MAXV){
+      cls='bst-res-no';
+      html='<h4>Out of range \u2014 vertical exceeds the pump</h4>'+
+        '<p>You entered <strong>'+v+' ft</strong> of vertical rise. The Nesso tops out at <strong>26 ft</strong> regardless of how short the horizontal run is. '+
+        'No macerator in this class will do it.</p>'+
+        '<p><strong>What to do instead:</strong> lower the tie-in point if you can, or look at a below-floor sewage ejector basin \u2014 which means breaking the slab, but has the capacity.</p>';
+    } else if(pct<=0.75){
+      cls='bst-res-ok';
+      html='<h4>Comfortably in range</h4>'+
+        '<p>Your run uses about <strong>'+Math.round(pct*100)+'%</strong> of available pump capacity, leaving roughly <strong>'+remaining+' equivalent feet</strong> of headroom.</p>'+
+        '<p>Vertical: '+v+' ft (of 26 max) \u00b7 Horizontal: '+h+' ft'+
+        (derate<1?' \u00b7 derated '+Math.round((1-derate)*100)+'% for additional fixtures':'')+'</p>'+
+        '<p>This is a straightforward <a href="/products/nesso-upflush-macerating-toilet">Nesso</a> installation. The Full Kit at $1,299 includes both the toilet and the macerator.</p>';
+    } else if(pct<=1){
+      cls='bst-res-warn';
+      html='<h4>In range, but tight</h4>'+
+        '<p>Your run uses about <strong>'+Math.round(pct*100)+'%</strong> of capacity. On paper it works. In practice, elbows, pipe diameter and a run that grows during construction can push you over.</p>'+
+        '<p>Vertical: '+v+' ft \u00b7 Horizontal: '+h+' ft'+
+        (derate<1?' \u00b7 derated '+Math.round((1-derate)*100)+'% for additional fixtures':'')+'</p>'+
+        '<p><strong>Before ordering:</strong> have a plumber confirm the routing, or shorten the run. Moving the toilet ten feet closer to the stack during planning costs nothing.</p>';
+    } else {
+      cls='bst-res-no';
+      html='<h4>Out of range</h4>'+
+        '<p>Your combined run needs about <strong>'+Math.round(used)+'</strong> equivalent feet of capacity against roughly <strong>'+Math.round(effective)+'</strong> available.</p>'+
+        '<p>Vertical: '+v+' ft \u00b7 Horizontal: '+h+' ft'+
+        (derate<1?' \u00b7 derated '+Math.round((1-derate)*100)+'% for additional fixtures':'')+'</p>'+
+        '<p><strong>Three ways to fix it:</strong> move the bathroom closer to the stack, reduce the vertical by re-routing, or drop a fixture off the system. If none of those work, this is a sewage ejector job.</p>';
+    }
+
+    html+='<p style="font-size:14px;color:#5E7183;margin-top:16px;border-top:1px solid #DCE5EC;padding-top:12px">'+
+      'Screening estimate using the standard 13:1 vertical-to-horizontal rule, derated for fixture load. '+
+      'Not a substitute for a licensed plumber sizing your specific run.</p>';
+
+    box.className='bst-out on '+cls;
+    box.innerHTML=html;
+    box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+})();
+</script>

@@ -76,3 +76,19 @@ s{color:var(--muted)}
 .fh{font-weight:700;color:#fff;margin:0 0 .4em}.fbrand{font-size:20px;font-weight:600;color:#fff;margin:0 0 .4em}.fbrand b{color:var(--accent)}
 @media (max-width:820px){.pgrid{grid-template-columns:1fr}.foot .cols{grid-template-columns:1fr 1fr}.mainnav{order:3;width:100%;margin:0 0 8px;gap:14px}.top .btn-sm{margin-left:auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.strip{background:var(--ink);color:#e6eef0;font-size:14px;padding:6px 0;text-align:center}.strip a{color:#fff;font-weight:700}
+.tel{font-weight:700;text-decoration:none;white-space:nowrap}
+.trust ul{list-style:none;padding:0;margin:8px 0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.trust li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column}
+.trust span{font-size:15px;color:var(--muted)}
+a.tile{text-decoration:none;color:var(--ink)}a.tile:hover{border-color:var(--brand)}a.tile h3{color:var(--brand)}
+.sku{font-size:15px;color:var(--muted);margin:0 0 10px}
+.vpick{border:1px solid var(--line);border-radius:12px;padding:8px 12px 10px;margin:0 0 14px;background:#fff}
+.vpick legend{font-weight:700;padding:0 6px}
+.vpick label{display:flex;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.vpick label:last-child{border-bottom:0}.vpick input{width:22px;height:22px;flex:none}.vpick b{margin-left:auto}
+.buyrow{display:flex;flex-direction:column;gap:10px;max-width:420px}.buyrow .btn{text-align:center}
+[hidden]{display:none!important}
+@media (max-width:820px){.top .tel{display:none}}
+.fitcols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.fitcols>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px 16px}.fitcols h3{margin-top:12px}@media (max-width:640px){.fitcols{grid-template-columns:1fr}}
+@media (max-width:820px){.top{position:static}.strip .sx{display:none}.mainnav{flex-wrap:nowrap;overflow-x:auto;gap:16px;white-space:nowrap;-webkit-overflow-scrolling:touch}.mainnav a{padding:10px 2px}}

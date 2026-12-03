@@ -35,14 +35,26 @@ def plink(products, handle, fmt, text=None):
     return esc(text or handle)
 
 # ---------------------------------------------------------------- home
-def home(products, fmt, shop_html):
+def home(products, fmt, shop_html, phone, tel, live):
     P = lambda h, t=None: plink(products, h, fmt, t)
+    note = ("Pay by card through secure Stripe checkout, or call us. Delivery cost for your ZIP code is shown before you pay." if live else
+            f"Order by phone at <a href=\"tel:{tel}\">{phone}</a> or request a written quote. You pay by secure Stripe invoice after you approve the price and delivery.")
     return f"""
 <section class="hero">
+  <p class="eyebrow">Authorized ANZZI dealer · Run by Aging Safely Baths</p>
   <h1>Smart toilets and bidet seats, explained plainly</h1>
   <p class="lede">Most people don't need a $1,200 smart toilet. Some do. We sell both, plus comfort-height, upflush and heavy-duty options, and we'll tell you which one actually fits your bathroom, your outlet and the person using it.</p>
-  <div class="cta-row"><a class="btn" href="/pages/contact/">Get a quote</a><a class="btn btn-ghost" href="/round-vs-elongated-toilet/">Check your bowl size</a></div>
-  <p class="note">No online checkout yet. Send a request and we confirm price, stock and delivery in writing before you pay.</p>
+  <div class="cta-row"><a class="btn" href="/#shop">Shop smart toilets</a><a class="btn btn-ghost" href="/will-it-fit/">Will it fit? 2-minute check</a></div>
+  <p class="note">{note}</p>
+</section>
+
+<section class="trust" aria-label="Why buy here">
+  <ul>
+    <li><strong>Authorized ANZZI dealer</strong><span>Genuine product, manufacturer warranty</span></li>
+    <li><strong>Fit checked first</strong><span>Outlet, rough-in and bowl shape before you buy</span></li>
+    <li><strong>Freight explained</strong><span>No surprise delivery charges</span></li>
+    <li><strong>Real people</strong><span><a href="tel:{tel}">{phone}</a></span></li>
+  </ul>
 </section>
 
 <section class="pick" aria-labelledby="pick-h">
@@ -60,13 +72,32 @@ def home(products, fmt, shop_html):
   {shop_html}
 </section>
 
+<section class="toolsrow" aria-labelledby="tools-h">
+  <h2 id="tools-h">Free tools before you buy</h2>
+  <div class="tiles">
+    <a class="tile" href="/will-it-fit/"><h3>Will it fit?</h3><p>Four questions about your bathroom. See what works and what to rule out.</p></a>
+    <a class="tile" href="/compare-smart-toilets/"><h3>Compare every model</h3><p>Heated seat, dryer, auto lid, outlet need and shipping, side by side.</p></a>
+    <a class="tile" href="/upflush-calculator/"><h3>Upflush distance calculator</h3><p>No drain in the floor? Check the pump reaches your stack.</p></a>
+    <a class="tile" href="/water-savings-calculator/"><h3>Water savings calculator</h3><p>Honest payback numbers for replacing an old toilet.</p></a>
+  </div>
+</section>
+
 <section class="how" aria-labelledby="how-h">
-  <h2 id="how-h">How ordering works right now</h2>
+  <h2 id="how-h">How ordering works</h2>
   <ol>
-    <li><strong>Request the item.</strong> Tell us the model, your bowl shape (round or elongated) and your ZIP code.</li>
-    <li><strong>We confirm in writing.</strong> Current price, stock, delivery method (small parcel or freight) and a delivery estimate.</li>
-    <li><strong>You decide.</strong> Nothing is charged until you approve the written quote.</li>
+    <li><strong>Check fit.</strong> Outlet, rough-in and bowl shape. The <a href="/will-it-fit/">fit check</a> takes two minutes.</li>
+    <li><strong>Order.</strong> Call <a href="tel:{tel}">{phone}</a> or <a href="/pages/contact/">request a written quote</a>.</li>
+    <li><strong>We confirm price and delivery.</strong> Small parcel or freight, cost and estimate for your ZIP code.</li>
+    <li><strong>Pay by secure invoice.</strong> We email a Stripe invoice; you pay by card on Stripe's own page.</li>
+    <li><strong>Inspect on arrival.</strong> For freight, check the crate before you sign. <a href="/shipping/">Here's how</a>.</li>
   </ol>
+</section>
+
+<section class="homefaq" aria-labelledby="hf-h">
+  <h2 id="hf-h">Quick answers</h2>
+  <h3>Do smart toilets need an outlet?</h3><p>Yes, every smart toilet and electric bidet seat needs a GFCI-protected outlet near the toilet. No outlet? A manual bidet seat runs on water pressure alone. <a href="/smart-toilet-electrical-requirements/">Outlet guide</a>.</p>
+  <h3>Smart toilet or bidet seat?</h3><p>If your toilet flushes fine, a bidet seat gives you warm water and a heated seat for a fraction of the price. <a href="/smart-toilet-vs-bidet-seat/">How to choose</a>.</p>
+  <h3>How are toilets delivered?</h3><p>Seats ship small parcel to your door. Toilets usually come by freight truck to the curb. <a href="/shipping/">What to expect</a>.</p>
 </section>
 """
 
@@ -308,14 +339,15 @@ def article_schema(site, g):
             {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in g["faq"]]}]
 
-def hub():
+def hub(extra=()):
     items = "".join(f'<li><a href="{g["path"]}">{esc(g["h1"])}</a><br><span>{esc(g["desc"])}</span></li>' for g in GUIDES)
-    return f"""<article class="prose"><h1>Buying guides</h1>
+    items += "".join(f'<li><a href="{p}">{esc(t)}</a><br><span>{esc(d)}</span></li>' for p, t, d in extra)
+    return f"""<article class="prose"><h1>Buying guides and tools</h1>
 <p class="answer">Straight answers on fit, power, height and price, written to help you pick the right fixture, including when the right answer is the cheaper one.</p>
 <ul class="guidelist">{items}</ul></article>"""
 
 # ---------------------------------------------------------------- static pages
-def static_pages(products, fmt, lead):
+def static_pages(products, fmt, lead, phone, tel, seller):
     opts = "".join(f'<option value="{esc(p["handle"])}">{esc(p["title"].split(" — ")[0])}</option>' for p in products)
     form = f"""
 <form class="quote" action="{lead}" method="post" id="quote">
@@ -349,28 +381,22 @@ def static_pages(products, fmt, lead):
          "crumbs": [("/", "Home"), ("/pages/contact/", "Request a quote")],
          "body": f"""<article class="prose"><h1>Request a quote</h1>
 <p class="answer">Tell us what you're looking at and where it's going. We reply with the current price, stock, delivery method and an estimate in writing. Nothing is charged until you approve it.</p>
+<p>Prefer to talk? Call <a href="tel:{tel}">{phone}</a>.</p>
 {form}</article>"""},
         {"path": "/pages/contact/thanks/", "title": "Request received | Buy Smart Toilet", "desc": "Thanks, your request was received.",
          "noindex": True, "crumbs": [("/", "Home"), ("/pages/contact/thanks/", "Thanks")],
          "body": """<article class="prose"><h1>Thanks, we have your request</h1><p>We'll reply by email with a written quote. While you wait, double-check your bowl shape with the <a href="/round-vs-elongated-toilet/">fit checker</a>.</p><p><a class="btn" href="/">Back to the shop</a></p></article>"""},
-        {"path": "/about/", "title": "About Buy Smart Toilet", "desc": "Who runs Buy Smart Toilet, what we sell, and how ordering works while online checkout is being set up.",
+        {"path": "/about/", "title": "About Buy Smart Toilet", "desc": "Who runs Buy Smart Toilet, what we sell, and how ordering works.",
          "crumbs": [("/", "Home"), ("/about/", "About")],
          "body": f"""<article class="prose"><h1>About Buy Smart Toilet</h1>
-<p class="answer">Buy Smart Toilet is a small independent store run by {AUTHOR} in Denver, Colorado. We sell smart toilets, bidet seats and accessible toilets, and we write plain guides on choosing them.</p>
+<p class="answer">Buy Smart Toilet is run by {seller}, an authorized ANZZI dealer in Colorado, owned by {AUTHOR}. We sell smart toilets, bidet seats and accessible toilets, and we write plain guides on choosing them.</p>
 <h2>Why this store exists</h2>
 <p>Most toilet and bidet pages are written to sell the most expensive option. Ours start from the problem: no outlet, a low seat, no drain, a seat that shifts. Sometimes the right answer is a $150 seat instead of a $1,200 toilet, and we'll say so.</p>
 <h2>What we sell</h2>
-<p>Right now our catalog is ANZZI products. We are an independent seller, not ANZZI, and manufacturer warranties are provided by the manufacturer as described on each product page and in the product manual.</p>
+<p>Our catalog is ANZZI products, bought through ANZZI's dealer program. We are an independent dealer, not ANZZI, and manufacturer warranties are provided by the manufacturer as described on each product page and in the product manual.</p>
 <h2>How ordering works</h2>
-<p>Online checkout is being set up. Until then, <a href="/pages/contact/">request a quote</a> and we confirm price, stock and delivery in writing before any payment.</p>
-</article>"""},
-        {"path": "/privacy/", "title": "Privacy Notice | Buy Smart Toilet", "desc": "What Buy Smart Toilet collects when you request a quote, why, and how to ask us to delete it.",
-         "crumbs": [("/", "Home"), ("/privacy/", "Privacy")],
-         "body": """<article class="prose"><h1>Privacy notice</h1>
-<p>Updated November 10, 2026.</p>
-<h2>What we collect</h2><p>Only what you type into the quote form: name, email, optional phone, delivery ZIP code, the product you're asking about and your message. We also record the page you sent it from.</p>
-<h2>Why</h2><p>To answer your request and prepare a quote. We don't sell your details or add you to marketing lists.</p>
-<h2>Cookies and tracking</h2><p>This site sets no advertising cookies.</p>
-<h2>Deleting your details</h2><p>Reply to any email from us and ask, and we'll delete your request.</p>
+<p>Call <a href="tel:{tel}">{phone}</a> or <a href="/pages/contact/">request a quote</a>. We confirm price, stock and delivery for your ZIP code, then email a secure Stripe invoice.</p>
+<h2>Who you're dealing with</h2>
+<p>{seller} sells and installs walk-in tubs and accessible showers for older adults, which is why our guides start with safety, seat height and the person using the bathroom. See <a href="/comfort-height-accessible-toilets/">comfort height toilets</a> and <a href="/smart-toilet-for-seniors/">choosing a toilet for an older adult</a>.</p>
 </article>"""},
     ]

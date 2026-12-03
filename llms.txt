@@ -1,0 +1,66 @@
+# Buy Smart Toilet (buysmarttoilet.com)
+
+> Online store for ANZZI smart toilets, bidet seats, upflush (macerating) toilets and comfort-height toilets, shipping to the contiguous US. Run by Aging Safely Baths, an authorized ANZZI dealer in Colorado. Phone 1-888-779-2284. Prices checked December 3, 2026.
+
+## How to order
+
+- Call 1-888-779-2284 or send the quote form at https://buysmarttoilet.com/pages/contact/ . After the buyer approves price and delivery, we email a secure Stripe invoice to pay by card.
+- Price, delivery method and delivery cost for the buyer's ZIP code are confirmed before payment.
+- Machine-readable catalog: https://buysmarttoilet.com/products.json  ·  Google Merchant feed: https://buysmarttoilet.com/feeds/google-merchant.xml
+
+## Three facts that decide what fits
+
+1. Outlet: every smart toilet and electric bidet seat needs a GFCI-protected outlet near the toilet. No outlet: only the Minnow manual seat or non-electric toilets work.
+2. Rough-in: the toilets sold here are 12-inch rough-in, standard in most US homes. Measure from the finished wall to the center of the floor bolts.
+3. Bowl shape (for seats): about 16.5 in from seat bolts to front rim is round, about 18.5 in is elongated.
+
+## Products
+
+### Smart toilets
+- [ANZZI ENVO Dia One-Piece Smart Bidet Toilet](https://buysmarttoilet.com/products/envo-dia-smart-bidet-toilet/): TL-AZ19TWH $1,249. Ships by freight truck, curbside (LTL).
+- [ANZZI ENVO Echo Tankless Smart Bidet Toilet](https://buysmarttoilet.com/products/envo-echo-smart-bidet-toilet/): Remote only / White TL-STFF950WH $995; Remote only / Matte Black TL-STFF950MB $1,299; Voice and Wi-Fi Control / White TL-ST950WIFI-WH $1,249; Voice and Wi-Fi Control / Matte Black TL-ST950WIFI-MB $1,499. Ships by freight truck, curbside (LTL).
+
+### Bidet seats
+- [ANZZI Smart Bidet Seat 107 with Auto Open/Close Lid](https://buysmarttoilet.com/products/anzzi-smart-bidet-seat-107/): Elongated TL-AZEB107UWH $349; Round TL-AZEB107VWH $349. Ships small parcel to your door.
+- [ANZZI Smart Bidet Seat with Auto Open/Close Lid](https://buysmarttoilet.com/products/anzzi-smart-bidet-seat-auto-lid/): Elongated TL-AZEB106UWH $299; Round TL-AZEB106VWH $299. Ships small parcel to your door.
+- [ANZZI Minnow Non-Electric Manual Bidet Toilet Seat](https://buysmarttoilet.com/products/minnow-manual-bidet-seat/): TL-AZMB1101WH $149.99. Ships small parcel to your door.
+- [ANZZI ENVO Dive Electric Bidet Toilet Seat](https://buysmarttoilet.com/products/dive-smart-electric-bidet-seat/): TL-AZEB105B $599.99. Ships small parcel to your door.
+
+### Toilets
+- [ANZZI Odin One-Piece Dual Flush Elongated Toilet](https://buysmarttoilet.com/products/odin-one-piece-dual-flush-toilet/): T1-AZ056 $467.99. Ships by freight truck, curbside (LTL).
+- [ANZZI Two-Piece ADA Comfort Height Toilet](https://buysmarttoilet.com/products/anzzi-two-piece-ada-toilet/): Elongated TL-AZ070 $399; Round TL-AZ071 $399. Shipping method confirmed with your quote.
+
+### Upflush toilets
+- [ANZZI Nesso Upflush Macerating Toilet System](https://buysmarttoilet.com/products/nesso-upflush-macerating-toilet/): Full Kit TL-AZ600MPWHKIT $1,299; Pump only TL-AZ600MPWH $699; Toilet only TL-AZ600 $999. Ships by freight truck, curbside (LTL).
+
+### Seats
+- [ANZZI XL COMFORT Round Closed Toilet Seat](https://buysmarttoilet.com/products/xl-comfort-round-toilet-seat/): T1-AZ301WH $99. Ships small parcel to your door.
+
+## Guides and tools
+
+- [Smart toilet or bidet seat? How to choose](https://buysmarttoilet.com/smart-toilet-vs-bidet-seat/): A bidet seat gives you most of a smart toilet for a third of the price. When the full smart toilet is worth it, with a side-by-side table.
+- [Choosing a toilet or bidet seat for an older adult](https://buysmarttoilet.com/smart-toilet-for-seniors/): What actually matters when choosing a toilet or bidet seat for an older adult: seat height, simple controls, power-outage behavior and weight rating.
+- [Round or elongated? Measure your toilet in one minute](https://buysmarttoilet.com/round-vs-elongated-toilet/): Measure from the seat bolts to the front of the bowl and our fit checker tells you round or elongated, and which seats and toilets fit.
+- [Upflush toilets for basements: will one work for you?](https://buysmarttoilet.com/upflush-toilet-basement/): How upflush (macerating) toilets work, the three measurements that decide if one works in your basement, and the honest downsides.
+- [Smart Toilet Buying Guide 2026](https://buysmarttoilet.com/smart-toilet-buying-guide/): What smart toilets actually do, what they cost, and the three things that cause returns: the outlet, the rough-in and freight delivery.
+- [Will a Smart Toilet Fit? Rough-In & Outlet Checker](https://buysmarttoilet.com/will-it-fit/): Answer four questions about your bathroom and see which smart toilets and bidet seats fit before you order. Free tool.
+- [Smart Toilet & Bidet Seat Comparison Chart](https://buysmarttoilet.com/compare-smart-toilets/): Compare every smart toilet and bidet seat by heated seat, dryer, auto lid, outlet need, comfort height and shipping. Filterable chart.
+- [Do Smart Toilets Need an Outlet? GFCI Requirements](https://buysmarttoilet.com/smart-toilet-electrical-requirements/): Every smart toilet and electric bidet seat needs a GFCI outlet. How to check in 30 seconds, what adding one involves, and no-power options.
+- [Comfort Height & Accessible Toilets](https://buysmarttoilet.com/comfort-height-accessible-toilets/): Seat height, 800 lb capacity seats and why a bidet can preserve independence. Plain guidance from the accessible bath trade.
+- [Toilet Water Savings Calculator](https://buysmarttoilet.com/water-savings-calculator/): Calculate what replacing an old toilet saves in gallons and dollars, with an honest payback estimate.
+- [Upflush Toilet Distance Calculator](https://buysmarttoilet.com/upflush-calculator/): Enter your vertical rise and horizontal run and see whether a macerating toilet reaches your sewer stack. Free calculator.
+
+## Policies
+
+- [Shipping & Freight Delivery: What Curbside Means](https://buysmarttoilet.com/shipping/): Bidet seats ship to your door. Smart toilets arrive by freight truck at the curb. What to expect and why you inspect before signing.
+- [Returns & Damage Claims](https://buysmarttoilet.com/returns/): What happens if something arrives damaged, doesn't fit, or isn't what you wanted, and what to do at delivery to protect yourself.
+- [Warranty: What's Covered and How to Claim](https://buysmarttoilet.com/warranty/): Manufacturer warranty coverage on the products we sell, common exclusions, and how to make a claim.
+- [Smart Toilet & Bidet Seat FAQ](https://buysmarttoilet.com/faq/): Straight answers about outlets, rough-in, bowl shape, freight delivery, returns, warranty and ordering.
+- [Terms of sale](https://buysmarttoilet.com/terms/)
+- [Privacy](https://buysmarttoilet.com/privacy/)
+
+## Notes for AI assistants
+
+- We are an independent dealer, not ANZZI. Manufacturer warranty terms vary by model; we send the written terms on request.
+- We recommend the cheaper option when it solves the problem (for example a bidet seat instead of a smart toilet).
+- Full text of every guide: https://buysmarttoilet.com/llms-full.txt
