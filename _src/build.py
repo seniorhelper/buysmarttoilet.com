@@ -80,7 +80,8 @@ NAV = [("/#shop", "Shop"), ("/compare-smart-toilets/", "Compare"), ("/will-it-fi
        ("/guides/", "Guides"), ("/faq/", "FAQ")]
 
 ORG = {"@context": "https://schema.org", "@type": "OnlineStore", "@id": ORG_ID, "name": NAME, "url": SITE + "/",
-       "logo": SITE + "/assets/favicon.svg",
+       "logo": {"@type": "ImageObject", "url": SITE + "/assets/icon-512.png", "width": 512, "height": 512},
+       "image": SITE + "/assets/og-default.jpg",
        "description": f"Online store for ANZZI smart toilets, bidet seats, comfort-height and upflush toilets, run by {SELLER}, an authorized ANZZI dealer.",
        "telephone": TEL, "areaServed": {"@type": "Country", "name": "United States"}, "currenciesAccepted": "USD",
        "parentOrganization": {"@type": "Organization", "name": SELLER, "legalName": LEGAL, "url": "https://www.agingsafelybaths.com/"},
@@ -121,8 +122,10 @@ def page(path, title, desc, body, schema=None, crumbs=None, og_img=None, noindex
 {'' if noindex else '<meta property="og:url" content="' + canon + '">'}
 <meta property="og:image" content="{esc(og)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e5160">
+<meta name="theme-color" content="#0B0F14">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
 <link rel="alternate" type="application/json" title="Product catalog" href="/products.json">
 <link rel="stylesheet" href="/assets/site.css">
@@ -132,7 +135,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, og_img=None, noindex
 <header class="top">
   <div class="strip"><div class="wrap"><span class="sx">Authorized ANZZI dealer · Questions? </span>Call <a href="tel:{TEL}">{PHONE}</a><span class="sx"> · Price and delivery confirmed before you pay</span></div></div>
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="{NAME} home"><span class="mark" aria-hidden="true">B</span><span>Buy<b>Smart</b>Toilet</span></a>
+    <a class="brand" href="/"><img src="/assets/logo.svg" width="195" height="64" alt="{NAME} home"></a>
     <nav class="mainnav" aria-label="Main">{nav}</nav>
     <a class="tel" href="tel:{TEL}" aria-label="Call {PHONE}">{PHONE}</a>
     <a class="btn btn-sm" href="/pages/contact/">Get a quote</a>
@@ -144,7 +147,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, og_img=None, noindex
 </main>
 <footer class="foot">
   <div class="wrap cols">
-    <div><p class="fbrand">Buy<b>Smart</b>Toilet</p>
+    <div><p class="flogo"><img src="/assets/logo.svg" width="195" height="64" alt="{NAME}" loading="lazy"></p>
       <p>Smart toilets, bidet seats and accessible toilets, explained plainly. Run by {SELLER}, an authorized ANZZI dealer in Colorado. We are not ANZZI.</p>
       <p>Call <a href="tel:{TEL}">{PHONE}</a></p></div>
     <div><p class="fh">Shop</p><ul>
@@ -508,7 +511,7 @@ def main():
         for p in products:
             for v in p["variants"]:
                 v["compare_at_price"] = None  # no "was" prices unless we can prove we sold at that price
-    DEFAULT_OG[0] = SITE + loc(next((p["images"][0]["src"] for p in products if p["product_type"] == "Smart Toilet" and p["images"]), products[0]["images"][0]["src"]), 900)
+    DEFAULT_OG[0] = SITE + "/assets/og-default.jpg"
     by = {p["handle"]: p for p in products}
     def price_of(handle):
         return fmt(min(float(v["price"]) for v in by[handle]["variants"]))
