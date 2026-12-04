@@ -37,28 +37,36 @@ def plink(products, handle, fmt, text=None):
 # ---------------------------------------------------------------- home
 def home(products, fmt, shop_html, phone, tel, live):
     P = lambda h, t=None: plink(products, h, fmt, t)
+    L = lambda h: lowest(products, h, fmt)
     note = ("Pay by card through secure Stripe checkout, or call us. Delivery cost for your ZIP code is shown before you pay." if live else
             f"Order by phone at <a href=\"tel:{tel}\">{phone}</a> or request a written quote. You pay by secure Stripe invoice after you approve the price and delivery.")
+    ic = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
     return f"""
 <section class="hero">
-  <p class="eyebrow">Authorized ANZZI dealer · Run by Aging Safely Baths</p>
-  <h1>Smart toilets and bidet seats, without the guesswork</h1>
-  <p class="lede">Most people don't need a $1,200 smart toilet. Some do. We sell both, plus comfort-height, upflush and heavy-duty options, and we'll tell you which one actually fits your bathroom, your outlet and the person using it.</p>
-  <div class="cta-row"><a class="btn" href="/#shop">Shop smart toilets</a><a class="btn btn-ghost" href="/will-it-fit/">Will it fit? 2-minute check</a></div>
-  <p class="note">{note}</p>
+  <div>
+    <p class="eyebrow">Authorized ANZZI dealer · Run by Aging Safely Baths</p>
+    <h1>Smart toilets and bidet seats, without the guesswork</h1>
+    <p class="lede">Most people don't need a $1,200 smart toilet. Some do. We sell both, plus comfort-height, upflush and heavy-duty options, and we'll tell you which one actually fits your bathroom, your outlet and the person using it.</p>
+    <div class="cta-row"><a class="btn" href="/#shop">Shop smart toilets</a><a class="btn btn-ghost" href="/will-it-fit/">Will it fit? 2-minute check</a></div>
+    <p class="note">{note}</p>
+  </div>
+  <figure class="hero-art">
+    <img src="/assets/img/shop/q1bnalhgogvefo87tzlz-900.webp" srcset="/assets/img/shop/q1bnalhgogvefo87tzlz-480.webp 480w, /assets/img/shop/q1bnalhgogvefo87tzlz-900.webp 900w" sizes="(max-width:980px) 92vw, 520px" width="900" height="900" alt="ANZZI ENVO Echo tankless smart toilet with its blue night light on, in a dark blue bathroom" fetchpriority="high">
+    <figcaption><b>ENVO Echo</b>Tankless smart toilet, from {L("envo-echo-smart-bidet-toilet")}</figcaption>
+  </figure>
 </section>
 
 <section class="trust" aria-label="Why buy here">
   <ul>
-    <li><strong>Authorized ANZZI dealer</strong><span>Genuine product, manufacturer warranty</span></li>
-    <li><strong>Fit checked first</strong><span>Outlet, rough-in and bowl shape before you buy</span></li>
-    <li><strong>Freight explained</strong><span>No surprise delivery charges</span></li>
-    <li><strong>Real people</strong><span><a href="tel:{tel}">{phone}</a></span></li>
+    <li>{ic('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>')}<strong>Authorized ANZZI dealer</strong><span>Genuine product, manufacturer warranty</span></li>
+    <li>{ic('<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>')}<strong>Fit checked first</strong><span>Outlet, rough-in and bowl shape before you buy</span></li>
+    <li>{ic('<path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>')}<strong>Freight explained</strong><span>Delivery cost quoted to your ZIP first</span></li>
+    <li>{ic('<path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/>')}<strong>Real people</strong><span><a href="tel:{tel}">{phone}</a></span></li>
   </ul>
 </section>
 
 <section class="pick" aria-labelledby="pick-h">
-  <h2 id="pick-h">Start with the problem, not the product</h2>
+  <div class="sec-head"><p class="kick">Where to start</p><h2 id="pick-h">Start with the problem, not the product</h2></div>
   <div class="tiles">
     <div class="tile"><h3>"I want a bidet but there's no outlet"</h3><p>A manual seat runs on water pressure alone: {P("minnow-manual-bidet-seat", "ANZZI Minnow")}. No heat, no dryer, no electrician.</p></div>
     <div class="tile"><h3>"My toilet works fine, I just want warm water and a heated seat"</h3><p>An electric seat bolts onto the toilet you have. Start with the {P("anzzi-smart-bidet-seat-auto-lid", "auto-lid seat")} and read <a href="/smart-toilet-vs-bidet-seat/">smart toilet vs bidet seat</a> first.</p></div>
@@ -67,13 +75,27 @@ def home(products, fmt, shop_html, phone, tel, live):
   </div>
 </section>
 
-<section id="shop" aria-labelledby="shop-h">
-  <h2 id="shop-h">Shop</h2>
+<section id="shop" class="band" aria-labelledby="shop-h">
+  <div class="sec-head"><p class="kick">Shop</p><h2 id="shop-h">Every model we carry</h2><p>Prices checked against ANZZI's current pricing. Delivery is quoted for your ZIP code before you pay.</p></div>
   {shop_html}
 </section>
 
-<section class="toolsrow" aria-labelledby="tools-h">
-  <h2 id="tools-h">Free tools before you buy</h2>
+<section class="cmpsec" aria-labelledby="cmp-h">
+  <div class="sec-head"><p class="kick">Compare</p><h2 id="cmp-h">Which kind do you need?</h2><p>Three ways to get a bidet. The right one depends on your outlet, your toilet and your budget. <a href="/compare-smart-toilets/">Full model-by-model chart</a>.</p></div>
+  <div class="cmpwrap"><table class="cmp">
+    <thead><tr><th scope="col"><span class="hp">Feature</span></th><th scope="col"><span>No outlet needed</span>Manual bidet seat</th><th scope="col"><span>Most popular</span>Electric bidet seat</th><th scope="col"><span>Full upgrade</span>Smart toilet</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Price here</th><td data-h="Manual bidet seat">{P("minnow-manual-bidet-seat", "ANZZI Minnow")}</td><td data-h="Electric bidet seat">{P("anzzi-smart-bidet-seat-auto-lid", "Auto-lid seat")} and up</td><td data-h="Smart toilet">{P("envo-echo-smart-bidet-toilet", "ENVO Echo")} and up</td></tr>
+      <tr><th scope="row">Power</th><td data-h="Manual bidet seat">None. Runs on water pressure</td><td data-h="Electric bidet seat">GFCI outlet near the toilet</td><td data-h="Smart toilet">GFCI outlet near the toilet</td></tr>
+      <tr><th scope="row">Comfort</th><td data-h="Manual bidet seat">Rinse only. No heated seat, no dryer</td><td data-h="Electric bidet seat">Heated seat and warm water (features vary by model)</td><td data-h="Smart toilet">Heated seat and warm wash. The Echo adds an auto open/close lid</td></tr>
+      <tr><th scope="row">Install</th><td data-h="Manual bidet seat">Bolts onto your toilet</td><td data-h="Electric bidet seat">Bolts onto your toilet</td><td data-h="Smart toilet">Replaces the toilet. Many people hire a plumber</td></tr>
+      <tr><th scope="row">Delivery</th><td data-h="Manual bidet seat">Small parcel to your door</td><td data-h="Electric bidet seat">Small parcel to your door</td><td data-h="Smart toilet">Freight truck, curbside</td></tr>
+      <tr><th scope="row">Best for</th><td data-h="Manual bidet seat">No outlet, or the lowest cost</td><td data-h="Electric bidet seat">Your toilet works fine and you want comfort</td><td data-h="Smart toilet">Replacing the toilet or remodeling</td></tr>
+    </tbody></table></div>
+</section>
+
+<section class="toolsrow band" aria-labelledby="tools-h">
+  <div class="sec-head"><p class="kick">Free tools</p><h2 id="tools-h">Check before you buy</h2></div>
   <div class="tiles">
     <a class="tile" href="/will-it-fit/"><h3>Will it fit?</h3><p>Four questions about your bathroom. See what works and what to rule out.</p></a>
     <a class="tile" href="/compare-smart-toilets/"><h3>Compare every model</h3><p>Heated seat, dryer, auto lid, outlet need and shipping, side by side.</p></a>
@@ -83,24 +105,24 @@ def home(products, fmt, shop_html, phone, tel, live):
 </section>
 
 <section class="how" aria-labelledby="how-h">
-  <h2 id="how-h">How ordering works</h2>
+  <div class="sec-head"><p class="kick">Ordering</p><h2 id="how-h">How ordering works</h2></div>
   <ol>
-    <li><strong>Check fit.</strong> Outlet, rough-in and bowl shape. The <a href="/will-it-fit/">fit check</a> takes two minutes.</li>
-    <li><strong>Order.</strong> Call <a href="tel:{tel}">{phone}</a> or <a href="/pages/contact/">request a written quote</a>.</li>
-    <li><strong>We confirm price and delivery.</strong> Small parcel or freight, cost and estimate for your ZIP code.</li>
-    <li><strong>Pay by secure invoice.</strong> We email a Stripe invoice; you pay by card on Stripe's own page.</li>
-    <li><strong>Inspect on arrival.</strong> For freight, check the crate before you sign. <a href="/shipping/">Here's how</a>.</li>
+    <li><strong>Check fit</strong>Outlet, rough-in and bowl shape. The <a href="/will-it-fit/">fit check</a> takes two minutes.</li>
+    <li><strong>Order</strong>Call <a href="tel:{tel}">{phone}</a> or <a href="/pages/contact/">request a written quote</a>.</li>
+    <li><strong>We confirm price and delivery</strong>Small parcel or freight, cost and estimate for your ZIP code.</li>
+    <li><strong>Pay by secure invoice</strong>We email a Stripe invoice; you pay by card on Stripe's own page.</li>
+    <li><strong>Inspect on arrival</strong>For freight, check the crate before you sign. <a href="/shipping/">Here's how</a>.</li>
   </ol>
 </section>
 
-<p class="note">Smart toilet features can make the bathroom easier, but they do not remove the risk of a fall. For some people, a caregiver's help is still the best option. We compare models plainly so you can make an informed decision.</p>
-
 <section class="homefaq" aria-labelledby="hf-h">
-  <h2 id="hf-h">Quick answers</h2>
-  <h3>Do smart toilets need an outlet?</h3><p>Yes, every smart toilet and electric bidet seat needs a GFCI-protected outlet near the toilet. No outlet? A manual bidet seat runs on water pressure alone. <a href="/smart-toilet-electrical-requirements/">Outlet guide</a>.</p>
+  <div class="sec-head"><p class="kick">FAQ</p><h2 id="hf-h">Quick answers</h2></div>
+  <h3>Do smart toilets need an outlet?</h3><p>Yes, every smart toilet and electric bidet seat needs a GFCI-protected outlet near the toilet. No outlet? A manual bidet seat runs on water pressure alone. <a href="/smart-toilet-outlet-requirements/">Outlet guide</a>.</p>
   <h3>Smart toilet or bidet seat?</h3><p>If your toilet flushes fine, a bidet seat gives you warm water and a heated seat for a fraction of the price. <a href="/smart-toilet-vs-bidet-seat/">How to choose</a>.</p>
   <h3>How are toilets delivered?</h3><p>Seats ship small parcel to your door. Toilets usually come by freight truck to the curb. <a href="/shipping/">What to expect</a>.</p>
 </section>
+
+<p class="note caremsg">Smart toilet features can make the bathroom easier, but they do not remove the risk of a fall. For some people, a caregiver's help is still the best option. We compare models plainly so you can make an informed decision.</p>
 """
 
 def home_schema(site, products):

@@ -44,9 +44,7 @@ CSP = ("default-src 'self'; img-src 'self' data:; script-src 'self'; "
 GROUPS = [
     ("Smart toilets", ["Smart Toilet"]),
     ("Bidet seats", ["Bidet Seat"]),
-    ("Toilets", ["Toilet"]),
-    ("Upflush toilets", ["Upflush Toilet", "Macerating Toilet"]),
-    ("Seats", ["Toilet Seat"]),
+    ("Toilets, upflush and seats", ["Toilet", "Upflush Toilet", "Macerating Toilet", "Toilet Seat"]),
 ]
 
 def loc(src, w):
@@ -122,7 +120,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, og_img=None, noindex
 {'' if noindex else '<meta property="og:url" content="' + canon + '">'}
 <meta property="og:image" content="{esc(og)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0B0F14">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -135,10 +133,10 @@ def page(path, title, desc, body, schema=None, crumbs=None, og_img=None, noindex
 <header class="top">
   <div class="strip"><div class="wrap"><span class="sx">Authorized ANZZI dealer · Questions? </span>Call <a href="tel:{TEL}">{PHONE}</a><span class="sx"> · Price and delivery confirmed before you pay</span></div></div>
   <div class="wrap bar">
-    <a class="brand" href="/"><img src="/assets/logo.svg" width="195" height="64" alt="{NAME} home"></a>
+    <a class="brand" href="/"><img src="/assets/logo-light.svg" width="260" height="85" alt="{NAME} home"></a>
     <nav class="mainnav" aria-label="Main">{nav}</nav>
     <a class="tel" href="tel:{TEL}" aria-label="Call {PHONE}">{PHONE}</a>
-    <a class="btn btn-sm" href="/pages/contact/">Get a quote</a>
+    <a class="btn btn-sm" href="/pages/contact/"><span class="sx">Get a </span>quote</a>
   </div>
 </header>
 <main id="main" class="wrap">
@@ -251,7 +249,7 @@ def product_page(p, all_products):
 <article class="product">
   <div class="pgrid">
     <div class="gallery">
-      <img class="hero-img" src="{loc(main_img, 900)}" width="600" height="600" alt="{alt}" fetchpriority="high">
+      <div class="himg"><img class="hero-img" src="{loc(main_img, 900)}" width="600" height="600" alt="{alt}" fetchpriority="high"></div>
       <div class="thumbs">{thumbs}</div>
     </div>
     <div class="buy">
@@ -310,8 +308,11 @@ def card(q):
     st = short_title(q)
     pr = sorted(float(v["price"]) for v in q["variants"])
     src = q["images"][0]["src"] if q["images"] else ""
-    return (f'<a class="card" href="/products/{q["handle"]}/"><img src="{loc(src, 480)}" width="240" height="240" loading="lazy" alt="{esc(st)}">'
-            f'<span class="ct">{esc(st)}</span><span class="cp">{fmt(pr[0])}{"+" if pr[0] != pr[-1] else ""}</span></a>')
+    kind = ship_info(q["handle"])[0]
+    badge = {"freight": "Freight, curbside", "parcel": "Ships to your door", "confirm": "Shipping quoted"}[kind]
+    price = (f'<small>From</small> {fmt(pr[0])}' if pr[0] != pr[-1] else fmt(pr[0]))
+    return (f'<a class="card" href="/products/{q["handle"]}/"><span class="ci"><img src="{loc(src, 480)}" width="240" height="240" loading="lazy" alt="{esc(st)}"></span>'
+            f'<span class="ct">{esc(st)}</span><span class="cp">{price}</span><span class="badge">{badge}</span></a>')
 
 # ---------- kit pages ----------
 def kit_pages(urls, products):

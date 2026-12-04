@@ -125,7 +125,7 @@
       if (next && /^(https?:\/\/|\/)/.test(String(next))) { location.href = String(next); return; }
       var d = document.createElement("div");
       d.setAttribute("role", "status");
-      d.style.cssText = "padding:18px;border:1px solid #2e7d32;border-radius:8px;background:#e8f5e9;color:#14213d;font:600 17px/1.5 system-ui,sans-serif";
+      d.style.cssText = "padding:18px;border:1px solid #0A66D8;border-radius:12px;background:#EEF5FF;color:#0B0F14;font:600 17px/1.5 system-ui,sans-serif";
       d.textContent = "Thank you! We received your request and will be in touch shortly.";
       f.parentNode.replaceChild(d, f);
     }).catch(function () {

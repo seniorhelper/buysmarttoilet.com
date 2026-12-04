@@ -117,16 +117,17 @@ def css():
     """The kit stylesheet, re-coloured to the site palette, without the Google Fonts link."""
     raw = open(os.path.join(KIT, "bst-styles.html"), encoding="utf-8").read()
     style = re.search(r"<style>(.*?)</style>", raw, re.S).group(1)
-    for a, b in [("#0F7C8C", "#00708F"), ("#0B5F6C", "#0A1A2B"), ("#E6F4F6", "#E8F6FA"), ("#FBBF24", "#48D8F0"),
-                 ("#FEF6E0", "#F4F1EA"), ("#8A6100", "#0B0F14"), ("#2A1C00", "#0B0F14"), ("#10212B", "#0B0F14"), ("#5E7183", "#4A5560"), ("#3B4A57", "#2E3842"),
-                 ("rgba(15,124,140", "rgba(0,112,143")]:
+    for a, b in [("#0F7C8C", "#0A66D8"), ("#0B5F6C", "#0A1A2B"), ("#E6F4F6", "#EEF5FF"), ("#FBBF24", "#3DA5FF"),
+                 ("#FEF6E0", "#F6F7F9"), ("#8A6100", "#0B0F14"), ("#2A1C00", "#0B0F14"), ("#10212B", "#0B0F14"),
+                 ("#5E7183", "#5B6470"), ("#3B4A57", "#2B323B"), ("#0E7C4A", "#0A66D8"), ("#E6F6EE", "#EEF5FF"),
+                 ("#F7FAFB", "#F6F7F9"), ("#DCE5EC", "#E6E9EE"), ("rgba(15,124,140", "rgba(10,102,216")]:
         style = style.replace(a, b).replace(a.lower(), b)
     style = style.replace("--h:'Space Grotesk',Outfit,-apple-system,sans-serif", "--h:inherit").replace(
         "--f:Inter,-apple-system,'Segoe UI',sans-serif", "--f:inherit")
     style = style.replace("font-family:'Space Grotesk',sans-serif;", "")
     style += ("\n.bst-dim{color:#4A5560;font-size:15px}.bst-big{font-size:22px;font-weight:700;color:#0B0F14;margin:14px 0}"
               "\n.bst h1,.bst h2,.bst h3,.bst h4{font-family:var(--hf);letter-spacing:0}"
-              "\n.bst-hero{background:radial-gradient(ellipse 60% 90% at 85% 30%,rgba(72,216,240,.18),transparent 70%),#0B0F14;border:1px solid rgba(72,216,240,.3)}"
+              "\n.bst-hero{background:radial-gradient(ellipse 60% 90% at 85% 30%,rgba(61,165,255,.18),transparent 70%),#0B0F14;border:1px solid rgba(61,165,255,.3)}"
               "\n.bst-hero h1{color:#fff;font-weight:400}.bst-hero p{color:#D3D9DF}"
               "\n.bst-btn{border-radius:999px;letter-spacing:.08em;text-transform:uppercase}"
               "\n.bst-warn,.bst-res-warn{border-left-color:#0B0F14}\n")
