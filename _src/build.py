@@ -127,7 +127,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, og_img=None, noindex
 <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
 <link rel="alternate" type="application/json" title="Product catalog" href="/products.json">
 <link rel="stylesheet" href="/assets/site.css">
-{css2}{ld_html}</head>
+{css2}{ld_html}<link rel="manifest" href="/site.webmanifest"><script src="/install.js" defer></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
@@ -300,7 +300,8 @@ def product_page(p, all_products):
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
     desc = f"{st}: {price_txt}. " + desc_txt[:110]
     desc = desc[:152].rsplit(" ", 1)[0] + "…"
-    title = f"{st[:45]} | {price_txt} | Buy Smart Toilet"
+    TITLES = {'anzzi-smart-bidet-seat-107': 'ANZZI 107 Smart Bidet Seat, Auto Lid', 'anzzi-smart-bidet-seat-auto-lid': 'ANZZI Smart Bidet Seat with Auto Open/Close', 'dive-smart-electric-bidet-seat': 'ANZZI ENVO Dive Electric Bidet Toilet Seat', 'envo-dia-smart-bidet-toilet': 'ANZZI ENVO Dia One-Piece Smart Bidet Toilet', 'envo-echo-smart-bidet-toilet': 'ANZZI ENVO Echo Tankless Smart Toilet', 'minnow-manual-bidet-seat': 'ANZZI Minnow Non-Electric Bidet Seat', 'nesso-upflush-macerating-toilet': 'ANZZI Nesso Upflush Toilet System', 'odin-one-piece-dual-flush-toilet': 'ANZZI Odin One-Piece Dual Flush Toilet'}
+    title = f"{TITLES[h]} | {price_txt}" if h in TITLES else f"{st[:45]} | {price_txt} | Buy Smart Toilet"
     return path, page(path, title, desc, body, [schema, faq_ld, ORG], [("/", "Home"), ("/#shop", p["product_type"] + "s"), (path, st)],
                       og_img=SITE + loc(main_img, 900), og_type="product")
 
